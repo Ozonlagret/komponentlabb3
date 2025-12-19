@@ -1,0 +1,6 @@
+.tutorial .tutorial-search-wrapper .movie-search {
+    position: static !important;
+    margin: 1rem 0;
+    top: auto !important;
+    right: auto !important;
+}

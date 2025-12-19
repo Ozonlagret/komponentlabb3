@@ -1,0 +1,67 @@
+.navBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #222;
+  color: #fff;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 0.5rem 1rem;
+}
+
+.navBar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navBar-links {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navBar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: #fff;
+  color: #222;
+}
+
+body {
+  padding-top: 30px; /* Increased to account for navbar + search overlay height */
+}
+
+/* Place the MovieSearch form visually on top-right of the navbar without moving it in JSX */
+.movie-search {
+  position: fixed;
+  top: 8px;              /* aligns inside the navbar bar */
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1100;         /* above the navbar (which is 1000) */
+}
+
+.movie-search input[type="text"],
+.movie-search input[type="number"],
+.movie-search button {
+  height: 32px;
+}
