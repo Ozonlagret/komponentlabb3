@@ -54,7 +54,7 @@ function App() {
   useEffect(() => {
     try {
       localStorage.setItem('favorites', JSON.stringify(favorites))
-    } catch {}
+    } catch {""}
   }, [favorites])
 
   return(

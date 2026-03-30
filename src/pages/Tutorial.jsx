@@ -7,13 +7,12 @@ import Favorites from "../components/Favorites"
 import { getMovieDetails, getMoviePage } from "../api"
 import "../css/Tutorial.css"
 
-function Tutorial({ favorites, setFavorites, movies, setMovies }) {
+function Tutorial({ favorites, setFavorites }) {
     const [presetMovies, setPresetMovies] = useState([])
     const [demoMovies, setDemoMovies] = useState([])
     const [selectedMovie, setSelectedMovie] = useState(null)
     const [demoSearch, setDemoSearch] = useState("")
     const [demoYear, setDemoYear] = useState("")
-    const [demoMovie, setDemoMovie] = useState({})
 
     async function handleSearchDemo(query) {
         if (!query?.trim()) return
@@ -21,13 +20,6 @@ function Tutorial({ favorites, setFavorites, movies, setMovies }) {
         const movies = results.Search || []
         // Visa bara första resultatet
         setDemoMovies(movies.slice(0, 4))
-    }
-
-    async function handleSearchSingle(query) {
-        if (!query?.trim())
-            return
-        const result = await getMovie(query)
-            setDemoMovie(result.Search || {})
     }
 
     const sampleMovie = {
@@ -53,6 +45,7 @@ function Tutorial({ favorites, setFavorites, movies, setMovies }) {
                 presetMovieIds.map(id => getMovieDetails(id))
               ))
               
+              // för att se till att vi inte får tomma filmer eller filmer utan ett imdbID
               const validMovies = movies.filter(movie => movie && movie.imdbID)
               
             setPresetMovies(validMovies)
@@ -80,7 +73,6 @@ function Tutorial({ favorites, setFavorites, movies, setMovies }) {
                     MovieSearch hanterar användarens sökningar. 
                     När sökfältet har fått en input som skickas så anropas propen onSearch
                     som tar med sig sök och/eller års variabeln till någon funktion som hanterar queryn. 
-                    Och det är där det finns rum för anpassning i programmet. 
                 </p>
 
                 <p>Testa gärna</p>
