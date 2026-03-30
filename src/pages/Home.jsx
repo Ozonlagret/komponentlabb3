@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { getMoviePage } from '../api'
 import MovieList from "../components/MovieList.jsx"
 import MovieSearch from "../components/MovieSearch.jsx"
@@ -10,20 +10,31 @@ function Home({favorites, setFavorites, movies, setMovies}) {
     const [query, setQuery] = useState('')
     const [queryYear, setQueryYear] = useState('')
 
-    const handleSearch = useCallback(async (newQuery, yearQuery) => {
+    async function handleSearch(newQuery, yearQuery) {
         const firstPageResults = await getMoviePage(1, newQuery, yearQuery)
+        // Search is a property from OMDB response, giving array containing results matching search query
         setMovies(firstPageResults.Search || [])
         setYear(yearQuery || "")
+
+        // pageNumber(2) would be after we've pressed show more once, so it resets upon new search
         setPageNumber(1)
         setQuery(newQuery)
         setQueryYear(yearQuery || '')
-    }, [setMovies])
+    }
 
     useEffect(() => {
         if (movies.length === 0) {
-            handleSearch('default')
+            const loadDefaultMovies = async () => {
+                const firstPageResults = await getMoviePage(1, 'test')
+                setMovies(firstPageResults.Search || [])
+                setQuery('test')
+                setQueryYear('')
+                setPageNumber(1)
+            }
+
+            loadDefaultMovies()
         }
-    }, [handleSearch, movies.length])
+    }, [movies.length, setMovies])
 
     async function handleShowMore() {
         if (!query || !query.trim()) return
