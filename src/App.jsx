@@ -45,7 +45,7 @@ function App() {
     }
 
     addPresetFavorites()
-  }, []) 
+  }, [favorites.length]) 
 
   function handleClearFavorites() {
         setFavorites([])
